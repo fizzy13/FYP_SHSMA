@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" modified="2026-09-19T00:00:00.000Z" agent="5.0" version="20.3.0">
+  <diagram id="testing-workflow" name="Testing Workflow">
+    <mxGraphModel dx="1000" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Figure 6.1 Testing Workflow" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step1" value="Prepare Environment" style="rounded=1;strokeWidth=2;fillColor=#1565C0;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="80" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step2" value="Execute Test Case" style="rounded=1;strokeWidth=2;fillColor=#00897B;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="170" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3" value="Record Result" style="rounded=1;strokeWidth=2;fillColor=#00897B;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="260" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="decision" value="Pass?" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#EF6C00;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="345" y="350" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step4" value="Analyse Failure" style="rounded=1;strokeWidth=2;fillColor=#C62828;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="365" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step5" value="Fix" style="rounded=1;strokeWidth=2;fillColor=#C62828;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="270" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step6" value="Retest" style="rounded=1;strokeWidth=2;fillColor=#C62828;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="175" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step7" value="Final Result" style="rounded=1;strokeWidth=2;fillColor=#2E7D32;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="275" y="480" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" edge="1" parent="1" source="step1" target="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;" />
+        <mxCell id="e2" edge="1" parent="1" source="step2" target="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;" />
+        <mxCell id="e3" edge="1" parent="1" source="step3" target="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;" />
+        <mxCell id="e4" value="Yes" edge="1" parent="1" source="decision" target="step7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#2E7D32;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e5" value="No" edge="1" parent="1" source="decision" target="step4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#C62828;fontSize=11;fontStyle=1;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e6" edge="1" parent="1" source="step4" target="step5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;" />
+        <mxCell id="e7" edge="1" parent="1" source="step5" target="step6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;" />
+        <mxCell id="e8" value="retest" edge="1" parent="1" source="step6" target="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;fontSize=11;labelBackgroundColor=#FFFFFF;" />
+
+        <mxCell id="note" value="Testing is repeated after significant code or hardware changes to verify that SHSMA continues to meet its functional and non-functional requirements." style="shape=note;whiteSpace=wrap;html=1;rounded=1;strokeWidth=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="150" y="580" width="600" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

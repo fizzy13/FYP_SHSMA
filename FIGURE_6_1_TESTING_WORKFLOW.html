@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 6.1 - Testing Workflow</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #637381;
+      --paper: #ffffff;
+      --canvas: #eef3f6;
+      --arrow: #455a64;
+      --note-bg: #fff9c4;
+      --note-border: #f9a825;
+      --blue: #1565c0;
+      --teal: #00897b;
+      --orange: #ef6c00;
+      --red: #c62828;
+      --green: #2e7d32;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: A4 portrait; margin: 14mm; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, sans-serif;
+    }
+
+    .page {
+      width: min(760px, calc(100vw - 40px));
+      margin: 24px auto;
+      padding: 32px 34px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(23, 33, 43, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      font-size: 19px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step {
+      width: 100%;
+      max-width: 440px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .step.blue { background: var(--blue); }
+    .step.teal { background: var(--teal); }
+    .step.green { background: var(--green); }
+
+    .diamond {
+      width: 190px;
+      height: 190px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(45deg);
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .diamond span { transform: rotate(-45deg); }
+    .diamond-wrap { margin: 4px 0; }
+
+    .arrow {
+      width: 2px;
+      height: 26px;
+      background: var(--arrow);
+      position: relative;
+      margin: 2px 0;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid var(--arrow);
+    }
+
+    .branches {
+      display: flex;
+      width: 100%;
+      max-width: 620px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 6px;
+    }
+
+    .branch-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .branch-label.yes { color: var(--green); }
+    .branch-label.no { color: var(--red); }
+
+    .yes-branch, .no-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 46%;
+    }
+
+    .retest-loop {
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 8px 0;
+    }
+
+    .step.red {
+      background: var(--red);
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .step.red:last-child { margin-bottom: 0; }
+
+    .note {
+      margin-top: 22px;
+      width: 100%;
+      max-width: 620px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #5c4a06;
+      line-height: 1.5;
+    }
+
+    .caption {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Figure 6.1 Testing Workflow</h1>
+
+    <div class="flow">
+      <div class="step blue">Prepare Environment</div>
+      <div class="arrow"></div>
+
+      <div class="step teal">Execute Test Case</div>
+      <div class="arrow"></div>
+
+      <div class="step teal">Record Result</div>
+      <div class="arrow"></div>
+
+      <div class="diamond-wrap">
+        <div class="diamond"><span>Pass?</span></div>
+      </div>
+
+      <div class="branches">
+        <div class="no-branch">
+          <div class="branch-label no">No</div>
+          <div class="step red">Analyse Failure</div>
+          <div class="arrow"></div>
+          <div class="step red">Fix</div>
+          <div class="arrow"></div>
+          <div class="step red">Retest</div>
+        </div>
+        <div class="yes-branch">
+          <div class="branch-label yes">Yes</div>
+        </div>
+      </div>
+
+      <div class="retest-loop">Retest loops back to Execute Test Case until the test case passes</div>
+
+      <div class="arrow"></div>
+      <div class="step green">Final Result</div>
+
+      <div class="note">
+        <strong>Note:</strong> Testing is repeated after significant code or hardware changes to verify that SHSMA continues to meet its functional and non-functional requirements defined in Chapter 3.
+      </div>
+    </div>
+
+    <p class="caption">SHSMA testing workflow, covering functional correctness, integration, connectivity, security, and usability.</p>
+  </main>
+</body>
+</html>

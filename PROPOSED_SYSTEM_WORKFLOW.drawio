@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-09-18T00:00:00.000Z" agent="5.0" version="20.3.0">
+  <diagram id="proposed-system-workflow" name="Proposed System Workflow">
+    <mxGraphModel dx="1000" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1250" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Figure 3.2 Proposed System Workflow (SHSMA)" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="175" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step1" value="Security Event / Camera Activity Occurs" style="rounded=1;strokeWidth=2;fillColor=#2E7D32;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="70" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step2" value="Camera / Security Device Provides Event Information" style="rounded=1;strokeWidth=2;fillColor=#1565C0;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="160" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3" value="SHSMA Retrieves or Receives Relevant Data" style="rounded=1;strokeWidth=2;fillColor=#1565C0;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="250" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step4" value="Application-Level Analysis is Performed (Where Enabled)" style="rounded=1;strokeWidth=2;fillColor=#00897B;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="340" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step5" value="Firebase Stores Relevant Application Data" style="rounded=1;strokeWidth=2;fillColor=#6A1B9A;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="430" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step6" value="SHSMA Displays the Current Status and Notification" style="rounded=1;strokeWidth=2;fillColor=#EF6C00;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="520" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step7" value="Homeowner Reviews Camera / Event Information" style="rounded=1;strokeWidth=2;fillColor=#C62828;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="610" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step8" value="Activity is Recorded" style="rounded=1;strokeWidth=2;fillColor=#424242;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="700" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge1" edge="1" parent="1" source="step1" target="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="step2" target="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="step3" target="step4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="step4" target="step5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="step5" target="step6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="step6" target="step7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="step7" target="step8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="The proposed Smart Home Security Monitoring Application (SHSMA) integrates IoT devices with cloud storage and application-level analysis to provide centralised, real-time monitoring and a recorded activity history." style="shape=note;whiteSpace=wrap;html=1;rounded=1;strokeWidth=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="150" y="800" width="550" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

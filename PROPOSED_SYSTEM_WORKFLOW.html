@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 3.2 - Proposed System Workflow (SHSMA)</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #637381;
+      --paper: #ffffff;
+      --canvas: #eef3f6;
+      --arrow: #455a64;
+      --note-bg: #fff9c4;
+      --note-border: #f9a825;
+      --c1: #2e7d32;
+      --c2: #1565c0;
+      --c3: #00897b;
+      --c4: #6a1b9a;
+      --c5: #ef6c00;
+      --c6: #c62828;
+      --c7: #424242;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: A4 portrait; margin: 14mm; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, sans-serif;
+    }
+
+    .page {
+      width: min(720px, calc(100vw - 40px));
+      margin: 24px auto;
+      padding: 32px 34px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(23, 33, 43, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      font-size: 19px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step {
+      width: 100%;
+      max-width: 460px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-align: center;
+      line-height: 1.35;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .step.s1 { background: var(--c1); }
+    .step.s2 { background: var(--c2); }
+    .step.s3 { background: var(--c3); }
+    .step.s4 { background: var(--c4); }
+    .step.s5 { background: var(--c5); }
+    .step.s6 { background: var(--c6); }
+    .step.s7 { background: var(--c7); }
+
+    .arrow {
+      width: 2px;
+      height: 28px;
+      background: var(--arrow);
+      position: relative;
+      margin: 2px 0;
+    }
+
+    .arrow::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid var(--arrow);
+    }
+
+    .note {
+      margin-top: 26px;
+      width: 100%;
+      max-width: 460px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #5c4a06;
+      line-height: 1.5;
+    }
+
+    .note strong { color: #7a5b00; }
+
+    .caption {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Figure 3.2 Proposed System Workflow (SHSMA)</h1>
+
+    <div class="flow">
+      <div class="step s1">Security Event / Camera Activity Occurs</div>
+      <div class="arrow"></div>
+
+      <div class="step s2">Camera / Security Device Provides Event Information</div>
+      <div class="arrow"></div>
+
+      <div class="step s2">SHSMA Retrieves or Receives Relevant Data</div>
+      <div class="arrow"></div>
+
+      <div class="step s3">Application-Level Analysis is Performed (Where Enabled)</div>
+      <div class="arrow"></div>
+
+      <div class="step s4">Firebase Stores Relevant Application Data</div>
+      <div class="arrow"></div>
+
+      <div class="step s5">SHSMA Displays the Current Status and Notification</div>
+      <div class="arrow"></div>
+
+      <div class="step s6">Homeowner Reviews Camera / Event Information</div>
+      <div class="arrow"></div>
+
+      <div class="step s7">Activity is Recorded</div>
+
+      <div class="note">
+        <strong>Summary:</strong> The proposed Smart Home Security Monitoring Application (SHSMA) integrates IoT devices with cloud storage and application-level analysis to provide centralised, real-time monitoring and a recorded activity history.
+      </div>
+    </div>
+
+    <p class="caption">Proposed SHSMA workflow, addressing the weaknesses of the existing system.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<mxfile host="app.diagrams.net" modified="2026-09-19T00:00:00.000Z" agent="5.0" version="20.3.0">
+  <diagram id="dev-environment-architecture" name="Development Environment Architecture">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Figure 5.1 Development Environment Architecture" style="text;html=1;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="20" width="640" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="groupIde" value="Development Tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F4F7;strokeColor=#176B87;strokeWidth=2;fontColor=#176B87;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="360" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="androidStudio" value="Android Studio&lt;br&gt;Android build / run environment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#176B87;strokeColor=#0D4D63;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="120" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vscode" value="Visual Studio Code&lt;br&gt;Source-code editing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#176B87;strokeColor=#0D4D63;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="200" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="flutterDart" value="Flutter and Dart SDK&lt;br&gt;Mobile application framework and language" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#418DA3;strokeColor=#286B7D;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="410" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="groupVcs" value="Version Control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F5F8;strokeColor=#596779;strokeWidth=2;fontColor=#596779;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="80" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="git" value="Git&lt;br&gt;Local version control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#596779;strokeColor=#3D4B5A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="120" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="github" value="GitHub&lt;br&gt;Remote repository and source-code history" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#596779;strokeColor=#3D4B5A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="410" width="300" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="groupCloud" value="Cloud Backend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F0FB;strokeColor=#7A3E91;strokeWidth=2;fontColor=#7A3E91;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="firebase" value="Firebase&lt;br&gt;Authentication, Firestore, Messaging" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7A3E91;strokeColor=#5D2E70;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="930" y="120" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="groupHw" value="Hardware / Local Network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2E8;strokeColor=#B85C28;strokeWidth=2;fontColor=#B85C28;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="380" width="340" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tapo" value="TP-Link Tapo C100&lt;br&gt;Connected to local Wi-Fi network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B85C28;strokeColor=#8D431E;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="930" y="420" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prototype" value="Completed Camera Prototype&lt;br&gt;SHSMA Mobile Application" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;strokeColor=#1B5E20;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="420" y="620" width="380" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" edge="1" parent="1" source="androidStudio" target="vscode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeWidth=2;strokeColor=#176B87;" />
+        <mxCell id="e2" value="edits and builds" edge="1" parent="1" source="vscode" target="flutterDart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#176B87;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e3" value="commits" edge="1" parent="1" source="flutterDart" target="git" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#596779;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e4" value="pushes / pulls" edge="1" parent="1" source="git" target="github" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#596779;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e5" value="reads / writes cloud data" edge="1" parent="1" source="flutterDart" target="firebase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e6" value="connects over Wi-Fi" edge="1" parent="1" source="firebase" target="tapo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#B85C28;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e7" value="builds" edge="1" parent="1" source="flutterDart" target="prototype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#2E7D32;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e8" value="stores version history" edge="1" parent="1" source="github" target="prototype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#2E7D32;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e9" value="provides backend services" edge="1" parent="1" source="firebase" target="prototype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#2E7D32;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e10" value="live camera feed" edge="1" parent="1" source="tapo" target="prototype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#2E7D32;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

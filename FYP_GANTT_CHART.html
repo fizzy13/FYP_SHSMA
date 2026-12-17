@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYP Gantt Chart - Smart Home Security Monitoring</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #637381;
+      --line: #d8e0e7;
+      --paper: #ffffff;
+      --canvas: #eef3f6;
+      --fyp1: #176b87;
+      --fyp1-soft: #d9eef4;
+      --fyp2: #b85c28;
+      --fyp2-soft: #f9e3d4;
+      --buffer: #596779;
+      --buffer-soft: #e5e9ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: A3 landscape; margin: 12mm; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, sans-serif;
+    }
+
+    .page {
+      width: min(1800px, calc(100vw - 48px));
+      margin: 24px auto;
+      padding: 34px 38px 30px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(23, 33, 43, 0.12);
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--fyp1);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 10px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; }
+    .swatch.fyp1 { background: var(--fyp1); }
+    .swatch.fyp2 { background: var(--fyp2); }
+    .swatch.buffer { background: var(--buffer); }
+
+    .chart {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 255px 145px repeat(21, minmax(44px, 1fr));
+      min-width: 1450px;
+    }
+
+    .cell {
+      min-height: 43px;
+      padding: 8px 6px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    .header {
+      min-height: 38px;
+      background: #263746;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .header.task,
+    .header.phase {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .header.week { padding: 7px 2px; }
+    .week.fyp1 { background: #215d72; }
+    .week.fyp2 { background: #a45126; }
+    .week.buffer { background: #515e6e; }
+
+    .task {
+      font-weight: 600;
+      line-height: 1.25;
+      background: #fbfcfd;
+    }
+
+    .phase {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+      background: #f4f7f9;
+    }
+
+    .track { padding: 5px 3px; background: #fff; }
+    .track.fyp1 { background: #f8fcfd; }
+    .track.fyp2 { background: #fffaf7; }
+    .track.buffer { background: #fafbfc; }
+
+    .bar {
+      width: 100%;
+      height: 29px;
+      border-radius: 4px;
+    }
+
+    .bar.fyp1 { background: var(--fyp1); }
+    .bar.fyp2 { background: var(--fyp2); }
+    .bar.buffer { background: var(--buffer); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer strong { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .page { width: calc(100vw - 20px); margin: 10px auto; padding: 24px 18px; }
+      h1 { font-size: 24px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; margin: 0; padding: 0; box-shadow: none; }
+      .chart { overflow: visible; }
+      .grid { min-width: 0; grid-template-columns: 225px 125px repeat(21, 1fr); }
+      .cell { font-size: 9px; }
+      .bar { height: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Final Year Project Schedule</p>
+    <h1>Smart Home Security Monitoring Application</h1>
+    <p class="subtitle">Gantt chart covering FYP1 implementation, FYP2 presentation preparation, and the final submission buffer across 21 weeks.</p>
+
+    <div class="legend" aria-label="Chart legend">
+      <span class="legend-item"><span class="swatch fyp1"></span>FYP1: Weeks 1-14</span>
+      <span class="legend-item"><span class="swatch fyp2"></span>FYP2 preparation: Weeks 15-19</span>
+      <span class="legend-item"><span class="swatch buffer"></span>Presentation and buffer: Weeks 20-21</span>
+    </div>
+
+    <section class="chart" aria-label="21-week Gantt chart">
+      <div id="gantt" class="grid"></div>
+    </section>
+
+    <div class="footer">
+      <span><strong>System flow:</strong> Motion detection -> ESP32 capture -> Firebase -> AI detection -> Flutter app -> notification -> user response</span>
+      <span><strong>Duration:</strong> 21 weeks</span>
+    </div>
+  </main>
+
+  <script>
+    const tasks = [
+      { phase: 'FYP1', task: 'Project planning and literature review', start: 1, end: 2, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Requirements and problem definition', start: 2, end: 3, type: 'fyp1' },
+      { phase: 'FYP1', task: 'System architecture and workflow design', start: 3, end: 4, type: 'fyp1' },
+      { phase: 'FYP1', task: 'ESP32-CAM and ultrasonic sensor setup', start: 5, end: 7, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Firebase authentication and database', start: 6, end: 8, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Camera relay and network connectivity', start: 8, end: 10, type: 'fyp1' },
+      { phase: 'FYP1', task: 'AI detection module and dataset preparation', start: 7, end: 10, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Flutter application core screens', start: 9, end: 11, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Alerts, notifications, and user response', start: 10, end: 12, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Hardware-cloud-AI-app integration', start: 12, end: 13, type: 'fyp1' },
+      { phase: 'FYP1', task: 'Functional and system testing', start: 13, end: 14, type: 'fyp1' },
+      { phase: 'FYP1', task: 'FYP1 report, demo, and presentation', start: 14, end: 14, type: 'fyp1' },
+      { phase: 'FYP2', task: 'Reliability improvements and bug fixing', start: 15, end: 16, type: 'fyp2' },
+      { phase: 'FYP2', task: 'User acceptance testing and evaluation', start: 16, end: 17, type: 'fyp2' },
+      { phase: 'FYP2', task: 'Final report, results, and presentation slides', start: 17, end: 18, type: 'fyp2' },
+      { phase: 'FYP2', task: 'Presentation rehearsal and supervisor review', start: 18, end: 19, type: 'fyp2' },
+      { phase: 'FYP2', task: 'FYP2 presentation preparation', start: 19, end: 19, type: 'fyp2' },
+      { phase: 'Buffer', task: 'FYP2 presentation and final submission', start: 20, end: 20, type: 'buffer' },
+      { phase: 'Buffer', task: 'Contingency, corrections, and archive', start: 21, end: 21, type: 'buffer' }
+    ];
+
+    const gantt = document.getElementById('gantt');
+    const addCell = (text, className) => {
+      const cell = document.createElement('div');
+      cell.className = `cell ${className}`;
+      cell.textContent = text;
+      gantt.appendChild(cell);
+      return cell;
+    };
+
+    addCell('Activity', 'header task');
+    addCell('Phase', 'header phase');
+    for (let week = 1; week <= 21; week += 1) {
+      const type = week <= 14 ? 'fyp1' : week <= 19 ? 'fyp2' : 'buffer';
+      addCell(`W${week}`, `header week ${type}`);
+    }
+
+    tasks.forEach(({ phase, task, start, end, type }) => {
+      addCell(task, 'task');
+      addCell(phase, 'phase');
+      for (let week = 1; week <= 21; week += 1) {
+        const track = addCell('', `track ${type}`);
+        if (week >= start && week <= end) {
+          const bar = document.createElement('div');
+          bar.className = `bar ${type}`;
+          bar.title = `${task}: Week ${start}${end > start ? `-${end}` : ''}`;
+          track.appendChild(bar);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

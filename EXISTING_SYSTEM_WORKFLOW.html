@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 3.1 - Existing Home Security Workflow</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #637381;
+      --line: #d8e0e7;
+      --paper: #ffffff;
+      --canvas: #eef3f6;
+      --box: #424242;
+      --box-dark: #2e2e2e;
+      --arrow: #455a64;
+      --note-bg: #fff9c4;
+      --note-border: #f9a825;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: A4 portrait; margin: 14mm; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, sans-serif;
+    }
+
+    .page {
+      width: min(720px, calc(100vw - 40px));
+      margin: 24px auto;
+      padding: 32px 34px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(23, 33, 43, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      font-size: 19px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step {
+      width: 100%;
+      max-width: 460px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: var(--box);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-align: center;
+      line-height: 1.35;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .arrow {
+      width: 2px;
+      height: 30px;
+      background: var(--arrow);
+      position: relative;
+      margin: 2px 0;
+    }
+
+    .arrow::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid var(--arrow);
+    }
+
+    .note {
+      margin-top: 26px;
+      width: 100%;
+      max-width: 460px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #5c4a06;
+      line-height: 1.5;
+    }
+
+    .note strong { color: #7a5b00; }
+
+    .caption {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Figure 3.1 Existing Home Security Workflow</h1>
+
+    <div class="flow">
+      <div class="step">Motion or Activity Occurs</div>
+      <div class="arrow"></div>
+
+      <div class="step">Sensor / Camera Detects Movement</div>
+      <div class="arrow"></div>
+
+      <div class="step">Notification / Alarm is Generated</div>
+      <div class="arrow"></div>
+
+      <div class="step">User Manually Opens Camera / Security Interface</div>
+      <div class="arrow"></div>
+
+      <div class="step">User Interprets the Event</div>
+      <div class="arrow"></div>
+
+      <div class="step">User Decides Whether Further Action is Required</div>
+
+      <div class="note">
+        <strong>Weaknesses:</strong> fragmented monitoring, dependence on manual interpretation, possible false alerts, and limited centralised activity history.
+      </div>
+    </div>
+
+    <p class="caption">Existing home CCTV workflow prior to the proposed SHSMA system.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-09-18T00:00:00.000Z" agent="5.0" version="20.3.0">
+  <diagram id="existing-system-workflow" name="Existing System Workflow">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Figure 3.1 Existing Home Security Workflow" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="175" y="30" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step1" value="Motion or Activity Occurs" style="rounded=1;strokeWidth=2;fillColor=#424242;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="90" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step2" value="Sensor / Camera Detects Movement" style="rounded=1;strokeWidth=2;fillColor=#616161;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="190" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step3" value="Notification / Alarm is Generated" style="rounded=1;strokeWidth=2;fillColor=#757575;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="290" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step4" value="User Manually Opens Camera / Security Interface" style="rounded=1;strokeWidth=2;fillColor=#8d8d8d;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="390" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step5" value="User Interprets the Event" style="rounded=1;strokeWidth=2;fillColor=#9e9e9e;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="490" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step6" value="User Decides Whether Further Action is Required" style="rounded=1;strokeWidth=2;fillColor=#424242;fontColor=#ffffff;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="590" width="350" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge1" edge="1" parent="1" source="step1" target="step2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="step2" target="step3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="step3" target="step4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="step4" target="step5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="step5" target="step6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#455A64;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="Weaknesses: fragmented monitoring, dependence on manual interpretation, possible false alerts, and limited centralised activity history." style="shape=note;whiteSpace=wrap;html=1;rounded=1;strokeWidth=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=11;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="150" y="690" width="550" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

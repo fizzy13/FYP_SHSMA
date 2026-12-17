@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net" modified="2026-09-14T00:00:00.000Z" agent="5.0" version="20.3.0">
+  <diagram id="system-architecture" name="System Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Smart Home Security Monitoring Application - System Architecture" style="text;html=1;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;fontColor=#17212B;" vertex="1" parent="1">
+          <mxGeometry x="260" y="25" width="1080" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Layered architecture for sensing, local processing, cloud services, mobile monitoring, and user response" style="text;html=1;fontSize=13;align=center;verticalAlign=middle;fontColor=#637381;" vertex="1" parent="1">
+          <mxGeometry x="330" y="70" width="940" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="layerHardware" value="1. SENSING AND DEVICE LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F4F7;strokeColor=#176B87;strokeWidth=2;fontColor=#176B87;fontStyle=1;align=left;verticalAlign=top;spacingTop=12;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="1520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="layerEdge" value="2. LOCAL EDGE AND AI PROCESSING LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F5F8;strokeColor=#596779;strokeWidth=2;fontColor=#596779;fontStyle=1;align=left;verticalAlign=top;spacingTop=12;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="1520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="layerCloud" value="3. CLOUD SERVICES AND DATA LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F0FB;strokeColor=#7A3E91;strokeWidth=2;fontColor=#7A3E91;fontStyle=1;align=left;verticalAlign=top;spacingTop=12;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="550" width="1520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="layerClient" value="4. APPLICATION AND USER LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2E8;strokeColor=#B85C28;strokeWidth=2;fontColor=#B85C28;fontStyle=1;align=left;verticalAlign=top;spacingTop=12;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="1520" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="esp32" value="ESP32-CAM Devices&lt;br&gt;4 camera modules&lt;br&gt;HTTP snapshot / stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#176B87;strokeColor=#0D4D63;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="115" y="190" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor" value="HC-SR04 Ultrasonic Sensor&lt;br&gt;Distance measurement&lt;br&gt;Motion trigger support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#176B87;strokeColor=#0D4D63;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="430" y="190" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wifi" value="Local Wi-Fi Network&lt;br&gt;ESP32 / Tapo / PC / device connectivity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#418DA3;strokeColor=#286B7D;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="745" y="190" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tapo" value="Tapo IP Cameras&lt;br&gt;Front and back camera streams&lt;br&gt;RTSP source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#176B87;strokeColor=#0D4D63;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="190" width="280" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="relay" value="Camera Relay and CORS Proxy&lt;br&gt;go2rtc + local relay&lt;br&gt;Browser-compatible camera access" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#596779;strokeColor=#3D4B5A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="115" y="400" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="AI Detection Service&lt;br&gt;YOLO model + Python detector&lt;br&gt;Person / animal detection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#596779;strokeColor=#3D4B5A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="400" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="localStorage" value="Local Snapshot and Recording Storage&lt;br&gt;snapshots/tapo1 and snapshots/tapo2&lt;br&gt;MP4 evidence for AI alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#718096;strokeColor=#4E5A6A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="825" y="400" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edgeControl" value="Edge Monitoring Controller&lt;br&gt;Motion polling, debounce, alert suppression&lt;br&gt;Runs locally on monitoring PC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#596779;strokeColor=#3D4B5A;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="400" width="280" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="auth" value="Firebase Authentication&lt;br&gt;User registration and login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7A3E91;strokeColor=#5D2E70;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="115" y="610" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="firestore" value="Cloud Firestore&lt;br&gt;Alerts, activity logs, users_info&lt;br&gt;Real-time application data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7A3E91;strokeColor=#5D2E70;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="465" y="610" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="messaging" value="Firebase Messaging&lt;br&gt;Push notification delivery&lt;br&gt;AI and motion alert events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7A3E91;strokeColor=#5D2E70;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="835" y="610" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudData" value="Alert and Activity Data&lt;br&gt;Event timestamps, camera, status,&lt;br&gt;distance, source IP, recording URL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9463A6;strokeColor=#704781;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="610" width="280" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flutter" value="Flutter Mobile / Web Application&lt;br&gt;Dashboard | Cameras | Alerts | Profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B85C28;strokeColor=#8D431E;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="115" y="820" width="310" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cameraUi" value="Monitoring Interface&lt;br&gt;Live camera feeds, system status,&lt;br&gt;alert recordings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C87945;strokeColor=#9D552B;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="500" y="820" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="alertUi" value="Alert and Notification Module&lt;br&gt;Motion alerts, AI alerts,&lt;br&gt;user notification preferences" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B85C28;strokeColor=#8D431E;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="860" y="820" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Authenticated User&lt;br&gt;View camera feed, review alert,&lt;br&gt;and respond to security event" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B85C28;strokeColor=#8D431E;strokeWidth=2;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="820" width="280" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="sensor data" edge="1" parent="1" source="sensor" target="esp32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#176B87;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e2" value="HTTP / Wi-Fi" edge="1" parent="1" source="esp32" target="wifi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#176B87;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e3" value="RTSP / Wi-Fi" edge="1" parent="1" source="tapo" target="wifi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#176B87;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e4" value="camera streams" edge="1" parent="1" source="wifi" target="relay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#596779;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e5" value="snapshots" edge="1" parent="1" source="relay" target="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#596779;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e6" value="AI result" edge="1" parent="1" source="ai" target="localStorage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#596779;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e7" value="monitor events" edge="1" parent="1" source="edgeControl" target="firestore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e8" value="AI alerts" edge="1" parent="1" source="ai" target="firestore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e9" value="auth" edge="1" parent="1" source="flutter" target="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e10" value="read / write" edge="1" parent="1" source="flutter" target="firestore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e11" value="push alerts" edge="1" parent="1" source="messaging" target="alertUi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e12" value="alert records" edge="1" parent="1" source="cloudData" target="alertUi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e13" value="live feed" edge="1" parent="1" source="relay" target="cameraUi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#B85C28;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e14" value="camera and alert review" edge="1" parent="1" source="cameraUi" target="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#B85C28;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e15" value="user response" edge="1" parent="1" source="user" target="alertUi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#B85C28;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+        <mxCell id="e16" value="event acknowledgement" edge="1" parent="1" source="alertUi" target="firestore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;strokeWidth=2;strokeColor=#7A3E91;fontSize=10;labelBackgroundColor=#FFFFFF;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

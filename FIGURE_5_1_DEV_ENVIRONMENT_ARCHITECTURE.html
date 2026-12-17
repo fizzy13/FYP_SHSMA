@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 5.1 - Development Environment Architecture</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #637381;
+      --line: #d8e0e7;
+      --paper: #ffffff;
+      --canvas: #eef3f6;
+      --ide: #176b87;
+      --ide-soft: #e7f4f7;
+      --vcs: #596779;
+      --vcs-soft: #f2f5f8;
+      --cloud: #7a3e91;
+      --cloud-soft: #f8f0fb;
+      --hw: #b85c28;
+      --hw-soft: #fff2e8;
+      --proto: #2e7d32;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page { size: A4 landscape; margin: 12mm; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, sans-serif;
+    }
+
+    .page {
+      width: min(1080px, calc(100vw - 40px));
+      margin: 24px auto;
+      padding: 30px 34px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(23, 33, 43, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: 19px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .group {
+      border-radius: 10px;
+      padding: 12px 14px 16px;
+      border: 2px solid;
+    }
+
+    .group.ide { background: var(--ide-soft); border-color: var(--ide); }
+    .group.vcs { background: var(--vcs-soft); border-color: var(--vcs); }
+    .group.cloud { background: var(--cloud-soft); border-color: var(--cloud); }
+    .group.hw { background: var(--hw-soft); border-color: var(--hw); grid-column: span 1; }
+
+    .group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .group.ide .group-title { color: var(--ide); }
+    .group.vcs .group-title { color: var(--vcs); }
+    .group.cloud .group-title { color: var(--cloud); }
+    .group.hw .group-title { color: var(--hw); }
+
+    .box {
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .box:last-child { margin-bottom: 0; }
+
+    .box.ide { background: var(--ide); }
+    .box.vcs { background: var(--vcs); }
+    .box.cloud { background: var(--cloud); }
+    .box.hw { background: var(--hw); }
+
+    .down-arrow {
+      display: flex;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 2px 0 10px;
+    }
+
+    .proto-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .proto {
+      background: var(--proto);
+      color: #fff;
+      border-radius: 10px;
+      padding: 16px 26px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      max-width: 520px;
+    }
+
+    .converge {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .caption {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Figure 5.1 Development Environment Architecture</h1>
+
+    <div class="groups">
+      <div class="group ide">
+        <div class="group-title">Development Tools</div>
+        <div class="box ide">Android Studio<br>(Android build / run)</div>
+        <div class="box ide">Visual Studio Code<br>(source-code editing)</div>
+        <div class="down-arrow">&#8595;</div>
+        <div class="box ide">Flutter and Dart SDK</div>
+      </div>
+
+      <div class="group vcs">
+        <div class="group-title">Version Control</div>
+        <div class="box vcs">Git<br>(local version control)</div>
+        <div class="down-arrow">&#8595;</div>
+        <div class="box vcs">GitHub<br>(remote repository)</div>
+      </div>
+
+      <div class="group cloud">
+        <div class="group-title">Cloud Backend</div>
+        <div class="box cloud">Firebase<br>(Authentication, Firestore, Messaging)</div>
+      </div>
+
+      <div class="group hw" style="grid-column: 2 / span 1;">
+        <div class="group-title">Hardware / Local Network</div>
+        <div class="box hw">TP-Link Tapo C100<br>(connected to local Wi-Fi)</div>
+      </div>
+    </div>
+
+    <div class="proto-row">
+      <div class="proto">Completed Camera Prototype<br>SHSMA Mobile Application</div>
+    </div>
+    <p class="converge">Flutter/Dart builds the app, Git/GitHub track source history, Firebase provides backend services, and the Tapo C100 supplies the live camera feed &mdash; all converging into the working prototype.</p>
+
+    <p class="caption">Development environment used to build and test the SHSMA prototype.</p>
+  </main>
+</body>
+</html>
